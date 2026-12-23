@@ -1,3 +1,9 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+import geopandas
+
+districts = geopandas.read_file("../Data/Paris/paris_districts_utm.geojson")
+
 # Inspect the first rows of the districts dataset
 print(districts.head())
 
