@@ -1,5 +1,19 @@
+import contextily
+import geopandas
+import matplotlib.pyplot as plt
+import pandas as pd
+from shapely.geometry import Point
+
+df = pd.read_csv('../Data/Paris/paris_restaurants.csv')
+# Convert it to a GeoDataFrame
+restaurants = geopandas.GeoDataFrame(df, geometry=geopandas.points_from_xy(df.x, df.y))
 # The distance from each restaurant to the Eiffel Tower
+x_coordinate = 255422.6
+y_coordinate = 6250868.9
+eiffel_tower = Point(x_coordinate, y_coordinate)
+
 dist_eiffel = restaurants.distance(eiffel_tower)
+print(type(restaurants))
 
 # The distance to the closest restaurant
 print(dist_eiffel.min())
