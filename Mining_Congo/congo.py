@@ -1,6 +1,9 @@
 # Import GeoPandas and Matplotlib
 import geopandas
 import matplotlib.pyplot as plt
+import pyogrio
+
+pyogrio.set_gdal_config_options({"SHAPE_RESTORE_SHX": "YES"})
 
 # Read the mining site data
 mining_sites = geopandas.read_file("../Data/Mines/ipis_cod_mines.geojson")
