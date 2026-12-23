@@ -1,5 +1,9 @@
+import pandas as pd
+import contextily
+import geopandas 
+import matplotlib.pyplot as plt
 # Read the restaurants csv file into a DataFrame
-df = pd.read_csv("paris_restaurants.csv")
+df = pd.read_csv("../Data/Paris/paris_restaurants.csv")
 
 # Convert it to a GeoDataFrame
 restaurants = geopandas.GeoDataFrame(df, geometry=geopandas.points_from_xy(df.x, df.y))
