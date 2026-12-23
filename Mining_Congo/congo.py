@@ -35,3 +35,8 @@ national_parks_utm = national_parks.to_crs(epsg=32735)
 ax = national_parks_utm.plot()
 mining_sites_utm.plot(ax=ax, color='red')
 plt.show()
+
+# Plot of the parks and mining sites
+ax = national_parks.plot(color='green')
+mining_sites.plot(ax=ax, markersize=5)
+plt.show()
