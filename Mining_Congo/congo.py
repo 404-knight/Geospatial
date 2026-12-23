@@ -21,3 +21,17 @@ plt.show()
 
 national_parks.plot()
 plt.show()
+
+# Plot the natural parks and mining site data
+ax = national_parks.plot()
+mining_sites.plot(ax=ax, color='red')
+plt.show()
+
+# Convert both datasets to UTM projection
+mining_sites_utm = mining_sites.to_crs(epsg=32735)
+national_parks_utm = national_parks.to_crs(epsg=32735)
+
+# Plot the converted data again
+ax = national_parks_utm.plot()
+mining_sites_utm.plot(ax=ax, color='red')
+plt.show()
