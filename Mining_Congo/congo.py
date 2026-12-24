@@ -28,8 +28,8 @@ mining_sites.plot(ax=ax, color='red')
 plt.show()
 
 # Convert both datasets to UTM projection
-mining_sites_utm = mining_sites.to_crs(epsg=32735)
-national_parks_utm = national_parks.to_crs(epsg=32735)
+mining_sites_utm = mining_sites.to_crs('epsg:32735')
+national_parks_utm = national_parks.set_crs(epsg=32735)
 
 # Plot the converted data again
 ax = national_parks_utm.plot()
@@ -56,3 +56,17 @@ print(mask.sum())
 # Calculate the area of national park within the buffer
 intersections = national_parks.intersection(goma_buffer)
 print(intersections.area.sum() / (1000**2))
+
+# Extract the single polygon for the Kahuzi-Biega National park
+kahuzi = national_parks[national_parks['Name'] == "Kahuzi-Biega National park"].geometry.squeeze()
+
+# Take a subset of the mining sites located within Kahuzi
+sites_kahuzi = mining_sites[mining_sites.geometry.within(kahuzi)]
+print(sites_kahuzi)
+
+# Determine in which national park a mining site is located
+sites_within_park = geopandas.sjoin(mining_sites, national_parks, predicate='within', how='inner')
+print(sites_within_park.head())
+
+# The number of mining sites in each national park
+print(sites_within_park['Name'].sum())
