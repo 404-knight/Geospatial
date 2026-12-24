@@ -40,3 +40,19 @@ plt.show()
 ax = national_parks.plot(color='green')
 mining_sites.plot(ax=ax, markersize=5)
 plt.show()
+
+print(type(goma))
+
+# Create a buffer of 50km around Goma
+goma_buffer = goma.buffer(50000)
+
+# The buffer is a polygon
+print(type(goma_buffer))
+
+# Check how many sites are located within the buffer
+mask = mining_sites.within(goma_buffer)
+print(mask.sum())
+
+# Calculate the area of national park within the buffer
+intersections = national_parks.intersection(goma_buffer)
+print(intersections.area.sum() / (1000**2))
